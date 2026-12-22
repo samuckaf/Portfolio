@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Samucka · UI Designer &amp; UX/UI em evolução</title>
-  <meta name="description" content="Portfólio de Samucka — UI Designer estudando UX/UI Design, com foco em interfaces claras, sistemas de design e experiências digitais." />
+  <meta name="description" content="Portfólio de Samucka — UI Designer estudando UX/UI Design, construído com Material Design 3 Expressive e Google Sans Flex." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet" />
@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <nav class="container nav" aria-label="Navegação principal">
       <a href="#inicio" class="logo">
         <span class="logo-badge" aria-hidden="true">
-          <span class="material-symbols-rounded">auto_awesome</span>
+          <span class="material-symbols-rounded filled-icon">auto_awesome</span>
         </span>
         <span>Samucka</span>
       </a>
@@ -51,12 +51,12 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="m3-status-chip">
-            <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+            <span class="material-symbols-rounded filled-icon" aria-hidden="true">palette</span>
             <span>UI Designer · Estudando UX/UI Design</span>
           </div>
 
-          <h1>Interfaces pensadas com estética, clareza e intenção.</h1>
-          <p class="subtitle">
+          <h1 class="typescale-display">Interfaces pensadas com estética, clareza e intenção.</h1>
+          <p class="subtitle typescale-body-large">
             Olá, eu sou <strong>Samucka</strong>. Atuo como UI Designer e estou aprofundando meus estudos em UX/UI Design para unir apelo visual, usabilidade e sistemas consistentes.
           </p>
 
@@ -72,11 +72,11 @@
           </div>
         </div>
 
-        <aside class="hero-visual" aria-label="Resumo visual de perfil">
+        <aside class="hero-visual" aria-label="Resumo visual de tokens Material 3">
           <div class="m3-showcase-card">
             <div class="showcase-top">
-              <span class="showcase-pill">Design System</span>
-              <span class="material-symbols-rounded showcase-spark" aria-hidden="true">layers</span>
+              <span class="showcase-pill">M3 Expressive · Roxo</span>
+              <span class="material-symbols-rounded showcase-spark filled-icon" aria-hidden="true">layers</span>
             </div>
             <div class="showcase-swatches" aria-hidden="true">
               <div class="swatch swatch-primary">
@@ -92,7 +92,7 @@
             <div class="showcase-meta">
               <div>
                 <span class="meta-label">Especialidade</span>
-                <strong>UI Design &amp; Visual Systems</strong>
+                <strong>UI Design &amp; Sistemas</strong>
               </div>
               <div>
                 <span class="meta-label">Em evolução</span>
@@ -108,7 +108,7 @@
       <div class="container">
         <div class="section-heading">
           <span class="section-eyebrow">Sobre mim</span>
-          <h2>De telas bonitas para experiências completas</h2>
+          <h2 class="typescale-headline">De telas bonitas para experiências completas</h2>
         </div>
 
         <div class="about-grid">
@@ -117,14 +117,14 @@
               Como UI Designer, meu foco sempre foi transformar ideias em interfaces limpas, expressivas e funcionais. Hoje estou expandindo minha bagagem para <strong>UX/UI Design</strong> — estudando pesquisa com usuários, arquitetura da informação, fluxos de navegação e testes de usabilidade para que cada decisão visual tenha um porquê claro.
             </p>
             <p class="about-text">
-              Acredito em interfaces que respeitam o usuário, têm hierarquia bem definida e crescem de forma organizada por meio de componentes e design tokens.
+              Acredito em interfaces acessíveis, com contraste equilibrado, hierarquia tipográfica definida e componentes organizados em torno de tokens reutilizáveis.
             </p>
           </div>
 
-          <div class="about-side-cards">
-            <div class="m3-card surface-container info-card">
+          <div class="expressive-list" aria-label="Resumo rápido">
+            <div class="expressive-list-item info-card">
               <span class="info-icon-wrap">
-                <span class="material-symbols-rounded" aria-hidden="true">design_services</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">design_services</span>
               </span>
               <div>
                 <span class="info-label">Foco atual</span>
@@ -132,9 +132,9 @@
               </div>
             </div>
 
-            <div class="m3-card surface-container info-card">
+            <div class="expressive-list-item info-card">
               <span class="info-icon-wrap secondary">
-                <span class="material-symbols-rounded" aria-hidden="true">auto_stories</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">auto_stories</span>
               </span>
               <div>
                 <span class="info-label">Estudando</span>
@@ -142,9 +142,9 @@
               </div>
             </div>
 
-            <div class="m3-card surface-container info-card">
+            <div class="expressive-list-item info-card">
               <span class="info-icon-wrap tertiary">
-                <span class="material-symbols-rounded" aria-hidden="true">public</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">public</span>
               </span>
               <div>
                 <span class="info-label">Disponibilidade</span>
@@ -160,7 +160,7 @@
       <div class="container">
         <div class="section-heading">
           <span class="section-eyebrow">Processo de Design</span>
-          <h2>Como penso um produto digital</h2>
+          <h2 class="typescale-headline">Como penso um produto digital</h2>
           <p class="section-intro">
             Estruturando meus estudos de caso em quatro etapas essenciais entre descoberta de UX e acabamento de UI.
           </p>
@@ -170,7 +170,7 @@
           <article class="m3-card surface-container process-card">
             <div class="process-header">
               <span class="process-icon tone-primary">
-                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">explore</span>
               </span>
               <span class="process-step">01</span>
             </div>
@@ -181,7 +181,7 @@
           <article class="m3-card surface-container process-card">
             <div class="process-header">
               <span class="process-icon tone-secondary">
-                <span class="material-symbols-rounded" aria-hidden="true">account_tree</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">account_tree</span>
               </span>
               <span class="process-step">02</span>
             </div>
@@ -192,18 +192,18 @@
           <article class="m3-card surface-container process-card">
             <div class="process-header">
               <span class="process-icon tone-tertiary">
-                <span class="material-symbols-rounded" aria-hidden="true">view_quilt</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">view_quilt</span>
               </span>
               <span class="process-step">03</span>
             </div>
             <h3>UI Design &amp; Sistemas</h3>
-            <p>Aplicação de grid, tipografia, contraste, estados interativos e bibliotecas de componentes reutilizáveis.</p>
+            <p>Aplicação de grid, tipografia, contraste mínimo acessível, estados interativos e bibliotecas de componentes.</p>
           </article>
 
           <article class="m3-card surface-container process-card">
             <div class="process-header">
               <span class="process-icon tone-primary">
-                <span class="material-symbols-rounded" aria-hidden="true">touch_app</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">touch_app</span>
               </span>
               <span class="process-step">04</span>
             </div>
@@ -219,23 +219,35 @@
         <div class="section-heading-row">
           <div class="section-heading">
             <span class="section-eyebrow">Portfólio</span>
-            <h2>Estudos de Caso &amp; UI</h2>
+            <h2 class="typescale-headline">Estudos de Caso &amp; UI</h2>
             <p class="section-intro">
               Modelos estruturados para apresentar seus projetos reais com contexto, decisão de design e link do Figma.
             </p>
           </div>
 
-          <div class="filter-chips" role="group" aria-label="Filtrar projetos por categoria">
-            <button type="button" class="filter-chip active" data-filter="all">Todos</button>
-            <button type="button" class="filter-chip" data-filter="ux-ui">UX/UI</button>
-            <button type="button" class="filter-chip" data-filter="ui">UI Design</button>
-            <button type="button" class="filter-chip" data-filter="design-system">Design System</button>
+          <div class="connected-btn-group" role="group" aria-label="Filtrar projetos por categoria">
+            <button type="button" class="connected-btn active" data-filter="all" aria-pressed="true">
+              <span class="material-symbols-rounded check-icon" aria-hidden="true">check</span>
+              <span>Todos</span>
+            </button>
+            <button type="button" class="connected-btn" data-filter="ux-ui" aria-pressed="false">
+              <span class="material-symbols-rounded check-icon" aria-hidden="true">check</span>
+              <span>UX/UI</span>
+            </button>
+            <button type="button" class="connected-btn" data-filter="ui" aria-pressed="false">
+              <span class="material-symbols-rounded check-icon" aria-hidden="true">check</span>
+              <span>UI Design</span>
+            </button>
+            <button type="button" class="connected-btn" data-filter="design-system" aria-pressed="false">
+              <span class="material-symbols-rounded check-icon" aria-hidden="true">check</span>
+              <span>Design System</span>
+            </button>
           </div>
         </div>
 
         <div class="projects-grid">
           <article class="m3-card surface-low project-card" data-category="ux-ui">
-            <div class="project-thumb thumb-app" aria-hidden="true">
+            <div class="project-thumb" aria-hidden="true">
               <div class="mock-phone">
                 <span class="mock-pill"></span>
                 <div class="mock-hero-box"></div>
@@ -273,7 +285,7 @@
           </article>
 
           <article class="m3-card surface-low project-card" data-category="design-system">
-            <div class="project-thumb thumb-system" aria-hidden="true">
+            <div class="project-thumb" aria-hidden="true">
               <div class="mock-system-grid">
                 <div class="mock-token-card"></div>
                 <div class="mock-token-card accent"></div>
@@ -310,7 +322,7 @@
           </article>
 
           <article class="m3-card surface-low project-card" data-category="ui">
-            <div class="project-thumb thumb-web" aria-hidden="true">
+            <div class="project-thumb" aria-hidden="true">
               <div class="mock-browser">
                 <div class="mock-browser-bar">
                   <i></i><i></i><i></i>
@@ -357,13 +369,13 @@
       <div class="container">
         <div class="section-heading">
           <span class="section-eyebrow">Competências</span>
-          <h2>Habilidades &amp; Ferramentas</h2>
+          <h2 class="typescale-headline">Habilidades &amp; Ferramentas</h2>
         </div>
 
         <div class="skills-grid">
           <div class="m3-card surface-container skill-group">
             <div class="skill-group-head">
-              <span class="material-symbols-rounded" aria-hidden="true">brush</span>
+              <span class="material-symbols-rounded filled-icon" aria-hidden="true">brush</span>
               <h3>UI Design</h3>
             </div>
             <div class="skill-list">
@@ -377,7 +389,7 @@
 
           <div class="m3-card surface-container skill-group">
             <div class="skill-group-head">
-              <span class="material-symbols-rounded" aria-hidden="true">psychology</span>
+              <span class="material-symbols-rounded filled-icon" aria-hidden="true">psychology</span>
               <h3>UX em Estudo</h3>
             </div>
             <div class="skill-list">
@@ -391,7 +403,7 @@
 
           <div class="m3-card surface-container skill-group">
             <div class="skill-group-head">
-              <span class="material-symbols-rounded" aria-hidden="true">widgets</span>
+              <span class="material-symbols-rounded filled-icon" aria-hidden="true">widgets</span>
               <h3>Ferramentas &amp; Handoff</h3>
             </div>
             <div class="skill-list">
@@ -410,7 +422,7 @@
       <div class="container">
         <div class="m3-card surface-high contact-card">
           <span class="section-eyebrow">Contato</span>
-          <h2>Vamos criar algo juntos?</h2>
+          <h2 class="typescale-headline">Vamos criar algo juntos?</h2>
           <p class="section-intro">
             Estou aberto a feedbacks, trocas sobre UX/UI, projetos freelance e novas oportunidades.
           </p>
@@ -426,12 +438,10 @@
             </button>
           </div>
 
-          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
-
           <div class="contact-channels">
             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="channel-card">
               <span class="channel-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">work</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">work</span>
               </span>
               <div class="channel-info">
                 <strong>LinkedIn</strong>
@@ -442,7 +452,7 @@
 
             <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="channel-card">
               <span class="channel-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">photo_camera</span>
               </span>
               <div class="channel-info">
                 <strong>Instagram</strong>
@@ -453,7 +463,7 @@
 
             <div class="channel-card channel-note">
               <span class="channel-icon">
-                <span class="material-symbols-rounded" aria-hidden="true">call</span>
+                <span class="material-symbols-rounded filled-icon" aria-hidden="true">call</span>
               </span>
               <div class="channel-info">
                 <strong>Telefone / WhatsApp</strong>
@@ -469,9 +479,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="current-year"></span> Samucka · UI Designer estudando UX/UI.</p>
-      <p class="footer-sub">Construído com Material Design 3 e Google Sans Flex.</p>
+      <p class="footer-sub">Construído com Material Design 3 Expressive e Google Sans Flex.</p>
     </div>
   </footer>
+
+  <button type="button" class="m3-fab" id="scroll-top-fab" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <div class="m3-snackbar" id="m3-snackbar" role="status" aria-live="polite" hidden>
+    <span id="snackbar-text"></span>
+  </div>
 
   <script src="assets/script.js"></script>
 </body>

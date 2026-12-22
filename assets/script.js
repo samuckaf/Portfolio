@@ -1,12 +1,17 @@
 const root = document.documentElement;
+const siteHeader = document.getElementById('site-header');
 const themeButtons = document.querySelectorAll('.theme-toggle');
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 const copyEmailBtn = document.getElementById('copy-email');
-const copyFeedback = document.getElementById('copy-feedback');
+const snackbar = document.getElementById('m3-snackbar');
+const snackbarText = document.getElementById('snackbar-text');
+const scrollTopFab = document.getElementById('scroll-top-fab');
 const yearSpan = document.getElementById('current-year');
-const filterChips = document.querySelectorAll('.filter-chip');
+const filterButtons = document.querySelectorAll('.connected-btn');
 const projectCards = document.querySelectorAll('.project-card');
+
+let snackbarTimer;
 
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
@@ -25,8 +30,31 @@ function applyTheme(theme) {
   });
 }
 
+function showSnackbar(message) {
+  if (!snackbar || !snackbarText) return;
+  snackbarText.textContent = message;
+  snackbar.hidden = false;
+  clearTimeout(snackbarTimer);
+  snackbarTimer = setTimeout(() => {
+    snackbar.hidden = true;
+  }, 3500);
+}
+
+function handleScroll() {
+  const scrolled = window.scrollY > 24;
+  siteHeader?.classList.toggle('is-scrolled', scrolled);
+  scrollTopFab?.classList.toggle('is-visible', window.scrollY > 360);
+}
+
 const savedTheme = localStorage.getItem('theme');
 applyTheme(savedTheme || 'light');
+handleScroll();
+
+window.addEventListener('scroll', handleScroll, { passive: true });
+
+scrollTopFab?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 themeButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -55,10 +83,14 @@ navLinks?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-filterChips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    const selected = chip.dataset.filter || 'all';
-    filterChips.forEach((item) => item.classList.toggle('active', item === chip));
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.filter || 'all';
+    filterButtons.forEach((item) => {
+      const isSelected = item === button;
+      item.classList.toggle('active', isSelected);
+      item.setAttribute('aria-pressed', String(isSelected));
+    });
 
     projectCards.forEach((card) => {
       const category = card.dataset.category || '';
@@ -74,13 +106,9 @@ copyEmailBtn?.addEventListener('click', async () => {
 
   try {
     await navigator.clipboard.writeText(email);
-    if (copyFeedback) {
-      copyFeedback.textContent = `E-mail copiado: ${email}`;
-    }
+    showSnackbar(`E-mail copiado: ${email}`);
   } catch {
-    if (copyFeedback) {
-      copyFeedback.textContent = `Copie manualmente: ${email}`;
-    }
+    showSnackbar(`Copie manualmente: ${email}`);
   }
 });
 
