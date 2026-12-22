@@ -4,68 +4,89 @@ const themeButtons = document.querySelectorAll('.theme-toggle');
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 const copyEmailBtn = document.getElementById('copy-email');
+const splitCopyEmailBtn = document.getElementById('split-copy-email');
+const splitToggle = document.getElementById('contact-split-toggle');
+const splitMenu = document.getElementById('contact-split-menu');
+const splitWrapper = document.getElementById('contact-split');
 const snackbar = document.getElementById('m3-snackbar');
 const snackbarText = document.getElementById('snackbar-text');
+const snackbarClose = document.getElementById('snackbar-close');
 const scrollTopFab = document.getElementById('scroll-top-fab');
 const yearSpan = document.getElementById('current-year');
-const filterButtons = document.querySelectorAll('.connected-btn');
+const filterButtons = document.querySelectorAll('.m3-connected-btn');
 const projectCards = document.querySelectorAll('.project-card');
 
 let snackbarTimer;
 
-function applyTheme(theme) {
-  root.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+/* Tema (padrao Agnus tema.js) */
+function applyTheme(dark) {
+  if (dark) {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+  } else {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'light');
+  }
 
-  const isDark = theme === 'dark';
   themeButtons.forEach((btn) => {
     const icon = btn.querySelector('.material-symbols-rounded');
     const label = btn.querySelector('.theme-label');
     if (icon) {
-      icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      icon.textContent = dark ? 'light_mode' : 'dark_mode';
     }
     if (label) {
-      label.textContent = isDark ? 'Claro' : 'Escuro';
+      label.textContent = dark ? 'Claro' : 'Escuro';
     }
   });
 }
 
-function showSnackbar(message) {
-  if (!snackbar || !snackbarText) return;
-  snackbarText.textContent = message;
-  snackbar.hidden = false;
+applyTheme(localStorage.getItem('theme') === 'dark');
+
+themeButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    applyTheme(!isDark);
+  });
+});
+
+/* Snackbar (padrao Agnus snackbar.css) */
+function hideSnackbar() {
   clearTimeout(snackbarTimer);
-  snackbarTimer = setTimeout(() => {
+  if (snackbar) {
     snackbar.hidden = true;
-  }, 3500);
+    snackbar.classList.remove('sucesso');
+  }
 }
 
+function showSnackbar(message, isSuccess = false) {
+  if (!snackbar || !snackbarText) return;
+  snackbarText.textContent = message;
+  snackbar.classList.toggle('sucesso', isSuccess);
+  snackbar.hidden = false;
+  clearTimeout(snackbarTimer);
+  snackbarTimer = setTimeout(hideSnackbar, 3500);
+}
+
+snackbarClose?.addEventListener('click', hideSnackbar);
+
+/* Scroll header + FAB */
 function handleScroll() {
-  const scrolled = window.scrollY > 24;
-  siteHeader?.classList.toggle('is-scrolled', scrolled);
+  siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
   scrollTopFab?.classList.toggle('is-visible', window.scrollY > 360);
 }
 
-const savedTheme = localStorage.getItem('theme');
-applyTheme(savedTheme || 'light');
 handleScroll();
-
 window.addEventListener('scroll', handleScroll, { passive: true });
 
 scrollTopFab?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-themeButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme);
-  });
-});
-
+/* Menu mobile */
 menuToggle?.addEventListener('click', () => {
   const isOpen = navLinks?.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  menuToggle.classList.toggle('ativo', Boolean(isOpen));
   const icon = menuToggle.querySelector('.material-symbols-rounded');
   if (icon) {
     icon.textContent = isOpen ? 'close' : 'menu';
@@ -76,6 +97,7 @@ navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.classList.remove('ativo');
     const icon = menuToggle?.querySelector('.material-symbols-rounded');
     if (icon) {
       icon.textContent = 'menu';
@@ -83,12 +105,13 @@ navLinks?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+/* Connected Button Group */
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const selected = button.dataset.filter || 'all';
     filterButtons.forEach((item) => {
       const isSelected = item === button;
-      item.classList.toggle('active', isSelected);
+      item.classList.toggle('ativo', isSelected);
       item.setAttribute('aria-pressed', String(isSelected));
     });
 
@@ -100,17 +123,140 @@ filterButtons.forEach((button) => {
   });
 });
 
-copyEmailBtn?.addEventListener('click', async () => {
-  const email = copyEmailBtn.dataset.email || '';
-  if (!email) return;
+/* Split Button (padrao Agnus split-button.css) */
+function setSplitMenuOpen(open) {
+  splitMenu?.classList.toggle('open', open);
+  splitToggle?.classList.toggle('ativo', open);
+  splitToggle?.setAttribute('aria-expanded', String(open));
+}
 
+splitToggle?.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const next = !splitMenu?.classList.contains('open');
+  setSplitMenuOpen(next);
+});
+
+document.addEventListener('click', (event) => {
+  if (splitWrapper && !splitWrapper.contains(event.target)) {
+    setSplitMenuOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    setSplitMenuOpen(false);
+  }
+});
+
+/* Copiar e-mail */
+async function copyContactEmail() {
+  const email = copyEmailBtn?.dataset.email || 'contato@samucka.com';
   try {
     await navigator.clipboard.writeText(email);
-    showSnackbar(`E-mail copiado: ${email}`);
+    showSnackbar(`E-mail copiado: ${email}`, true);
   } catch {
     showSnackbar(`Copie manualmente: ${email}`);
   }
+}
+
+copyEmailBtn?.addEventListener('click', copyContactEmail);
+splitCopyEmailBtn?.addEventListener('click', () => {
+  setSplitMenuOpen(false);
+  copyContactEmail();
 });
+
+/* Global Tooltip (portado de Agnus scripts/components/tooltip.js) */
+function iniciarTooltip() {
+  const tooltipGlobal = document.createElement('div');
+  tooltipGlobal.className = 'tooltip-global';
+  const suportaPopover = typeof tooltipGlobal.showPopover === 'function';
+  if (suportaPopover) {
+    tooltipGlobal.setAttribute('popover', 'manual');
+  }
+  document.body.appendChild(tooltipGlobal);
+
+  let elementoAtual = null;
+  let timerAutoOcultar = null;
+
+  function esconderTooltip() {
+    clearTimeout(timerAutoOcultar);
+    elementoAtual = null;
+    tooltipGlobal.classList.remove('ativo');
+    if (suportaPopover && tooltipGlobal.matches(':popover-open')) {
+      try {
+        tooltipGlobal.hidePopover();
+      } catch {
+        /* ignora se ja fechado */
+      }
+    }
+  }
+
+  function posicionarTooltip(el) {
+    tooltipGlobal.style.left = '0px';
+    tooltipGlobal.style.top = '0px';
+
+    const rect = el.getBoundingClientRect();
+    const largura = tooltipGlobal.offsetWidth;
+    const altura = tooltipGlobal.offsetHeight;
+
+    let left = rect.left + rect.width / 2 - largura / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - largura - 8));
+
+    let top = rect.bottom + 8;
+    if (top + altura > window.innerHeight - 8) {
+      top = Math.max(8, rect.top - altura - 8);
+    }
+
+    tooltipGlobal.style.left = `${left}px`;
+    tooltipGlobal.style.top = `${top}px`;
+  }
+
+  function mostrarTooltip(el, porToque) {
+    const texto = el?.dataset?.tooltip;
+    if (!texto) {
+      esconderTooltip();
+      return;
+    }
+
+    elementoAtual = el;
+    if (suportaPopover && !tooltipGlobal.matches(':popover-open')) {
+      try {
+        tooltipGlobal.showPopover();
+      } catch {
+        /* fallback normal */
+      }
+    }
+
+    tooltipGlobal.textContent = texto;
+    tooltipGlobal.classList.add('ativo');
+    posicionarTooltip(el);
+
+    clearTimeout(timerAutoOcultar);
+    if (porToque) {
+      timerAutoOcultar = setTimeout(esconderTooltip, 1500);
+    }
+  }
+
+  document.addEventListener('pointerover', (event) => {
+    const alvo = event.target.closest?.('[data-tooltip]');
+    if (!alvo || !alvo.dataset.tooltip) return;
+    mostrarTooltip(alvo, event.pointerType !== 'mouse');
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const alvo = event.target.closest?.('[data-tooltip]');
+    if (!alvo || alvo !== elementoAtual) return;
+    if (event.relatedTarget && alvo.contains(event.relatedTarget)) return;
+    esconderTooltip();
+  });
+
+  window.addEventListener('scroll', esconderTooltip, { capture: true, passive: true });
+  window.addEventListener('resize', esconderTooltip, { passive: true });
+  window.addEventListener('blur', esconderTooltip);
+}
+
+iniciarTooltip();
 
 if (yearSpan) {
   yearSpan.textContent = String(new Date().getFullYear());
