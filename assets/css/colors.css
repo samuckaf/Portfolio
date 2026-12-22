@@ -1,0 +1,107 @@
+/* Material Design 3 — Color Tokens, Elevation & State Layers */
+/* M3_THEME_META: {"source":"#7c4dff","scheme":"tonal-spot","contrast":0} */
+:root {
+  /* State Layers (Agnus M3 pattern) */
+  --md-sys-state-hover-state-layer-opacity: 0.08;
+  --md-sys-state-focus-state-layer-opacity: 0.1;
+  --md-sys-state-pressed-state-layer-opacity: 0.17;
+  --md-sys-scrim: rgba(0, 0, 0, 0.32);
+
+  /* === M3_THEME_TOKENS_LIGHT_START === */
+  --md-sys-color-primary: #63568f;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e8deff;
+  --md-sys-color-on-primary-container: #4b3e76;
+  --md-sys-color-secondary: #615b71;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e7def8;
+  --md-sys-color-on-secondary-container: #494458;
+  --md-sys-color-tertiary: #7d5261;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffd9e4;
+  --md-sys-color-on-tertiary-container: #633b4a;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #93000a;
+  --md-sys-color-background: #fdf7ff;
+  --md-sys-color-on-background: #1c1b20;
+  --md-sys-color-surface: #fdf7ff;
+  --md-sys-color-surface-dim: #ddd8e0;
+  --md-sys-color-surface-bright: #fdf7ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f2ecf4;
+  --md-sys-color-surface-container-high: #ece6ee;
+  --md-sys-color-surface-container-highest: #e6e1e9;
+  --md-sys-color-on-surface: #1c1b20;
+  --md-sys-color-on-surface-variant: #48454e;
+  --md-sys-color-outline: #79757f;
+  --md-sys-color-outline-variant: #cac4cf;
+  --md-sys-color-inverse-surface: #312f35;
+  --md-sys-color-inverse-on-surface: #f4eff7;
+  --md-sys-color-inverse-primary: #cdbdff;
+  /* === M3_THEME_TOKENS_LIGHT_END === */
+
+  /* Elevation Tokens (Agnus m3/elevation.css) */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1:
+    0px 1px 2px 0px rgb(35 0 92 / 14%),
+    0px 1px 3px 1px rgb(35 0 92 / 8%);
+  --md-sys-elevation-level2:
+    0px 1px 2px 0px rgb(35 0 92 / 16%),
+    0px 2px 6px 2px rgb(35 0 92 / 10%);
+  --md-sys-elevation-level3:
+    0px 1px 3px 0px rgb(35 0 92 / 18%),
+    0px 4px 8px 3px rgb(35 0 92 / 11%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* === M3_THEME_TOKENS_DARK_START === */
+  --md-sys-color-primary: #cdbdff;
+  --md-sys-color-on-primary: #34275e;
+  --md-sys-color-primary-container: #4b3e76;
+  --md-sys-color-on-primary-container: #e8deff;
+  --md-sys-color-secondary: #cbc3dc;
+  --md-sys-color-on-secondary: #322e41;
+  --md-sys-color-secondary-container: #494458;
+  --md-sys-color-on-secondary-container: #e7def8;
+  --md-sys-color-tertiary: #eeb8ca;
+  --md-sys-color-on-tertiary: #492533;
+  --md-sys-color-tertiary-container: #633b4a;
+  --md-sys-color-on-tertiary-container: #ffd9e4;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-background: #141318;
+  --md-sys-color-on-background: #e6e1e9;
+  --md-sys-color-surface: #141318;
+  --md-sys-color-surface-dim: #141318;
+  --md-sys-color-surface-bright: #3a383e;
+  --md-sys-color-surface-container-lowest: #0f0d13;
+  --md-sys-color-surface-container-low: #1c1b20;
+  --md-sys-color-surface-container: #201f24;
+  --md-sys-color-surface-container-high: #2b292f;
+  --md-sys-color-surface-container-highest: #36343a;
+  --md-sys-color-on-surface: #e6e1e9;
+  --md-sys-color-on-surface-variant: #cac4cf;
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #48454e;
+  --md-sys-color-inverse-surface: #e6e1e9;
+  --md-sys-color-inverse-on-surface: #312f35;
+  --md-sys-color-inverse-primary: #63568f;
+  /* === M3_THEME_TOKENS_DARK_END === */
+
+  --md-sys-elevation-level1:
+    0px 1px 2px 0px rgb(0 0 0 / 35%),
+    0px 1px 3px 1px rgb(0 0 0 / 20%);
+  --md-sys-elevation-level2:
+    0px 1px 2px 0px rgb(0 0 0 / 38%),
+    0px 2px 6px 2px rgb(0 0 0 / 22%);
+  --md-sys-elevation-level3:
+    0px 1px 3px 0px rgb(0 0 0 / 42%),
+    0px 4px 8px 3px rgb(0 0 0 / 25%);
+}

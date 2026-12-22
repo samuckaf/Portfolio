@@ -1,0 +1,737 @@
+/* Material Design 3 Components (Buttons, Cards, Chips, Connected Group, Split Button, FAB, Snackbar, Tooltip) */
+
+/* =========================
+   BOTÕES M3 (PADRÃO AGNUS)
+========================= */
+:where(button.btn, a.btn) {
+  --state-color: var(--md-sys-color-on-surface);
+
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-variation-settings: "opsz" var(--md-sys-typescale-label-large-opsz);
+  white-space: nowrap;
+
+  height: 40px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 20px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    border-radius var(--motion-duration-short-2) var(--motion-easing-standard),
+    background-color var(--motion-duration-short-4) var(--motion-easing-standard),
+    color var(--motion-duration-short-4) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+:where(button.btn, a.btn):active {
+  border-radius: 8px;
+}
+
+:where(button.btn, a.btn) > *,
+.m3-fab > *,
+.nav-links a > *,
+a.channel-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+:where(button.btn, a.btn)::after,
+.m3-fab::after,
+.nav-links a::after,
+a.channel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--state-color, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+:where(button.btn, a.btn):hover::after,
+.m3-fab:hover::after,
+.nav-links a:hover::after,
+a.channel-card:hover::after {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+:where(button.btn, a.btn):focus-visible::after,
+.m3-fab:focus-visible::after,
+.nav-links a:focus-visible::after,
+a.channel-card:focus-visible::after {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+:where(button.btn, a.btn):active::after,
+.m3-fab:active::after,
+.nav-links a:active::after,
+a.channel-card:active::after {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+/* Sizes */
+.btn.small {
+  height: 40px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.btn.small:active,
+.btn.icon:active {
+  border-radius: 8px;
+}
+
+.btn.medium {
+  height: 56px;
+  padding: 16px 24px;
+  border-radius: 28px;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-variation-settings: "opsz" var(--md-sys-typescale-title-medium-opsz);
+}
+
+.btn.medium:active {
+  border-radius: 12px;
+}
+
+.btn.icon {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 20px;
+}
+
+/* Variants */
+.btn.filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  --state-color: var(--md-sys-color-on-primary);
+}
+
+.btn.filled:focus-visible {
+  outline: 2px solid var(--md-sys-color-on-primary);
+  outline-offset: -3px;
+}
+
+.btn.tonal {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  --state-color: var(--md-sys-color-on-secondary-container);
+}
+
+.btn.elevated {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level1);
+  color: var(--md-sys-color-primary);
+  --state-color: var(--md-sys-color-primary);
+}
+
+.btn.elevated:hover {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.btn.elevated:active,
+.btn.elevated:focus-visible {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.btn.outline {
+  background-color: transparent;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  --state-color: var(--md-sys-color-on-surface);
+}
+
+.btn.outline::after {
+  inset: -1px;
+}
+
+.btn.text {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  --state-color: var(--md-sys-color-primary);
+}
+
+.btn.standard {
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  --state-color: var(--md-sys-color-on-surface);
+}
+
+/* =========================
+   SURFACES, CARDS & BADGES
+========================= */
+.m3-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-space-100);
+  min-height: 36px;
+  padding: 0 var(--md-sys-space-200);
+  border-radius: var(--md-sys-shape-corner-small);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-variation-settings: "opsz" var(--md-sys-typescale-label-large-opsz);
+  margin-bottom: var(--md-sys-space-300);
+}
+
+.m3-status-chip .material-symbols-rounded {
+  font-size: 18px;
+}
+
+.m3-card {
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  transition: background-color var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.surface-low {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.surface-container {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.surface-high {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.m3-tag {
+  font-size: var(--md-sys-typescale-label-medium-emphasized-size);
+  line-height: var(--md-sys-typescale-label-medium-emphasized-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-emphasized-weight);
+  color: var(--md-sys-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.process-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--md-sys-shape-corner-large);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tone-primary {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.tone-secondary {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.tone-tertiary {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* =========================
+   CONNECTED BUTTON GROUP (AGNUS chips.css)
+========================= */
+.m3-connected-group {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m3-connected-group::-webkit-scrollbar {
+  display: none;
+}
+
+button.m3-connected-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 40px;
+  padding: 10px 16px;
+  flex-shrink: 0;
+
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  --state-color: var(--md-sys-color-on-secondary-container);
+
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    border-radius var(--motion-duration-short-3) var(--motion-easing-standard),
+    background-color var(--motion-duration-short-3) var(--motion-easing-standard),
+    color var(--motion-duration-short-3) var(--motion-easing-standard);
+}
+
+button.m3-connected-btn:first-child {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+button.m3-connected-btn:last-child {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+button.m3-connected-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+button.m3-connected-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--state-color);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+button.m3-connected-btn:hover::after {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+button.m3-connected-btn:focus-visible::after {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+button.m3-connected-btn:active {
+  border-radius: 12px;
+}
+
+button.m3-connected-btn:active::after {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+button.m3-connected-btn .conn-check {
+  font-size: 20px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+}
+
+button.m3-connected-btn.ativo,
+button.m3-connected-btn[aria-pressed="true"] {
+  border-radius: 20px;
+  background-color: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+  --state-color: var(--md-sys-color-on-secondary);
+}
+
+button.m3-connected-btn.ativo .conn-check,
+button.m3-connected-btn[aria-pressed="true"] .conn-check {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 20;
+}
+
+button.m3-connected-btn.ativo:active,
+button.m3-connected-btn[aria-pressed="true"]:active {
+  border-radius: 12px;
+}
+
+/* =========================
+   SPLIT BUTTON (AGNUS split-button.css)
+========================= */
+.split-button {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 2px;
+  position: relative;
+  user-select: none;
+}
+
+.split-button .leading,
+.split-button .trailing {
+  height: 40px;
+  border: 0;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  --state-color: var(--md-sys-color-on-primary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--motion-easing-standard);
+}
+
+.split-button .leading {
+  gap: 8px;
+  padding: 10px 14px 10px 18px;
+  border-radius: 20px 4px 4px 20px;
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-variation-settings: "opsz" var(--md-sys-typescale-label-large-opsz);
+  white-space: nowrap;
+}
+
+.split-button .trailing {
+  padding: 9px 14px 9px 12px;
+  border-radius: 4px 20px 20px 4px;
+}
+
+.split-button .leading > *,
+.split-button .trailing > * {
+  position: relative;
+  z-index: 1;
+}
+
+.split-button .leading::after,
+.split-button .trailing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--state-color);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.split-button .leading:hover::after,
+.split-button .trailing:hover::after {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.split-button .leading:active::after,
+.split-button .trailing:active::after {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+.split-button .leading:focus-visible,
+.split-button .trailing:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--md-sys-color-on-primary);
+  outline-offset: -3px;
+}
+
+.split-button .leading:active {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.split-button .trailing .material-symbols-rounded {
+  font-size: 22px;
+  transition: transform 0.2s var(--motion-easing-standard);
+}
+
+.split-button .trailing:active {
+  border-radius: 20px;
+  padding: 9px 13px;
+}
+
+.split-button .trailing:active .material-symbols-rounded {
+  transform: rotate(180deg);
+}
+
+.split-button .trailing.ativo {
+  border-radius: 20px;
+  padding: 9px 13px;
+}
+
+.split-button .trailing.ativo .material-symbols-rounded {
+  transform: rotate(180deg);
+}
+
+.split-button .trailing.ativo:active {
+  padding: 9px 14px 9px 12px;
+}
+
+.split-button .trailing.ativo:active .material-symbols-rounded {
+  transform: rotate(0deg);
+}
+
+.split-button .menu {
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  top: 46px;
+  min-width: 240px;
+  max-width: calc(100vw - 32px);
+
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 16px;
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level2);
+  overflow: hidden;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top left;
+  transform: translateY(-4px) scale(0.96);
+
+  transition:
+    opacity var(--motion-duration-short-4) var(--motion-easing-emphasized-accelerate),
+    transform var(--motion-duration-short-4) var(--motion-easing-emphasized-accelerate),
+    visibility var(--motion-duration-short-4) var(--motion-easing-emphasized-accelerate);
+}
+
+.split-button .menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--motion-duration-medium-1) var(--motion-easing-emphasized-decelerate),
+    transform var(--motion-duration-medium-1) var(--motion-easing-emphasized-decelerate),
+    visibility 0s;
+}
+
+.split-button .menu .menu-item-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  gap: 8px;
+  background: transparent;
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-align: left;
+  color: var(--md-sys-color-on-surface);
+  --state-color: var(--md-sys-color-on-surface);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.split-button .menu .menu-item-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.split-button .menu .menu-item-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--state-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-short-4) var(--motion-easing-standard);
+}
+
+.split-button .menu .menu-item-btn:hover::after {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.split-button .menu .menu-item-btn:active::after {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+.split-button .menu .menu-item-btn .material-symbols-rounded {
+  font-size: 20px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* =========================
+   FAB, SNACKBAR & TOOLTIP (AGNUS)
+========================= */
+.m3-fab {
+  --state-color: var(--md-sys-color-on-primary-container);
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 16px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: var(--md-sys-elevation-level3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.92);
+  transition:
+    opacity var(--motion-duration-short-4) var(--motion-easing-standard),
+    transform var(--motion-duration-medium-1) var(--motion-easing-emphasized-decelerate),
+    border-radius var(--motion-duration-short-2) var(--motion-easing-standard),
+    visibility 0s linear var(--motion-duration-short-4);
+}
+
+.m3-fab.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--motion-duration-short-4) var(--motion-easing-standard),
+    transform var(--motion-duration-medium-1) var(--motion-easing-emphasized-decelerate),
+    border-radius var(--motion-duration-short-2) var(--motion-easing-standard),
+    visibility 0s;
+}
+
+.m3-fab:active {
+  border-radius: 12px;
+}
+
+.snackbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-emphasized-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  box-shadow: var(--md-sys-elevation-level3);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+.snackbar.sucesso {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.snackbar--fixo {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 800;
+  max-width: min(440px, calc(100vw - 32px));
+}
+
+.snackbar-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.snackbar-fechar {
+  flex-shrink: 0;
+  color: inherit !important;
+  --state-color: currentColor !important;
+}
+
+/* Global Tooltip (Agnus components/tooltips.css) */
+.tooltip-global {
+  position: fixed;
+  inset: auto;
+  display: block;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: var(--md-sys-color-inverse-surface);
+  box-sizing: border-box;
+  box-shadow: var(--md-sys-elevation-level2);
+  color: var(--md-sys-color-inverse-on-surface);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: var(--md-sys-typescale-body-small-emphasized-weight);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.tooltip-global.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 599px) {
+  .m3-connected-group {
+    width: 100%;
+  }
+
+  button.m3-connected-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  button.m3-connected-btn.ativo,
+  button.m3-connected-btn[aria-pressed="true"] {
+    padding: 0 12px 0 10px;
+  }
+
+  .snackbar--fixo {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+
+  body:has(.m3-fab.is-visible) .snackbar--fixo {
+    bottom: 92px;
+  }
+}

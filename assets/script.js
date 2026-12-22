@@ -30,13 +30,10 @@ function applyTheme(dark) {
 
   themeButtons.forEach((btn) => {
     btn.setAttribute('aria-pressed', String(dark));
+    btn.dataset.tooltip = dark ? 'Ativar tema claro' : 'Ativar tema escuro';
     const icon = btn.querySelector('.material-symbols-rounded');
-    const label = btn.querySelector('.theme-label');
     if (icon) {
       icon.textContent = dark ? 'light_mode' : 'dark_mode';
-    }
-    if (label) {
-      label.textContent = dark ? 'Claro' : 'Escuro';
     }
   });
 }

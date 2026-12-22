@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudo de Tipografia Material 3 · Samucka</title>
+  <meta name="description" content="Estudo prático de tipografia Material Design 3: tokens, escala Baseline e Emphasized, eixos variáveis de Google Sans Flex e tratamentos editoriais." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/colors.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/typography.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="tipografia.css" />
+</head>
+<body>
+  <header class="site-header is-scrolled">
+    <nav class="container nav" aria-label="Navegação do estudo de tipografia">
+      <a href="../" class="logo">
+        <span class="logo-badge" aria-hidden="true">
+          <span class="material-symbols-rounded fill">text_fields</span>
+        </span>
+        <span>Tipografia M3</span>
+      </a>
+
+      <div class="study-nav-actions">
+        <a href="../" class="btn tonal small">
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+          <span>Portfólio</span>
+        </a>
+        <a href="../tema/" class="btn text small hide-mobile">
+          <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+          <span>Tema</span>
+        </a>
+        <button type="button" class="btn icon standard theme-toggle" id="study-theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false" data-tooltip="Alternar tema claro/escuro">
+          <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="study-main">
+    <!-- 1. OVERVIEW -->
+    <section class="container study-hero">
+      <div class="study-hero-copy">
+        <div class="m3-status-chip">
+          <span class="material-symbols-rounded fill" aria-hidden="true">auto_stories</span>
+          <span>Material Design 3 · Estudo &amp; Aplicação</span>
+        </div>
+        <h1 class="typescale-display">Sistema Tipográfico &amp; Escala M3</h1>
+        <p class="subtitle typescale-body-large">
+          Documentação viva da arquitetura de tokens (<code>--md-sys-typescale-*</code>), dos <strong>30 estilos oficiais</strong> (15 Baseline + 15 Emphasized), dos eixos variáveis da <strong>Google Sans Flex</strong> e dos tratamentos editoriais aplicados neste portfólio.
+        </p>
+
+        <div class="study-jump-links" aria-label="Seções do estudo">
+          <a href="#visao-geral" class="btn outline small">01 · Visão Geral</a>
+          <a href="#eixos-variaveis" class="btn outline small">02 · Fontes &amp; Eixos</a>
+          <a href="#escala-tokens" class="btn outline small">03 · Escala &amp; Tokens</a>
+          <a href="#aplicacao" class="btn outline small">04 · Aplicação UI</a>
+          <a href="#editorial" class="btn outline small">05 · Tratamento Editorial</a>
+        </div>
+      </div>
+
+      <aside class="m3-card surface-container study-kpi-grid" aria-label="Resumo quantitativo do sistema tipográfico">
+        <div class="kpi-item">
+          <span class="kpi-number">30</span>
+          <strong class="typescale-title-small-emphasized">Estilos de Escala</strong>
+          <span class="typescale-body-small kpi-sub">15 Baseline + 15 Emphasized</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-number">05</span>
+          <strong class="typescale-title-small-emphasized">Papéis Semânticos</strong>
+          <span class="typescale-body-small kpi-sub">Display, Headline, Title, Body, Label</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-number">180</span>
+          <strong class="typescale-title-small-emphasized">Tokens CSS</strong>
+          <span class="typescale-body-small kpi-sub">Font, Size, Line-height, Weight, Tracking, Opsz</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-number">6–144</span>
+          <strong class="typescale-title-small-emphasized">Optical Size (opsz)</strong>
+          <span class="typescale-body-small kpi-sub">Google Sans Flex variável</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 1B. OVERVIEW ROLES -->
+    <section id="visao-geral" class="study-section container">
+      <div class="section-heading">
+        <span class="section-eyebrow">01 · Overview</span>
+        <h2 class="typescale-headline">Os 5 Papéis Semânticos do Material 3</h2>
+        <p class="section-intro">
+          Em vez de escolher tamanhos arbitrários por tela, o Material 3 organiza o texto pela <strong>função comunicativa</strong>, cada uma dividida em <em>Large</em>, <em>Medium</em> e <em>Small</em>.
+        </p>
+      </div>
+
+      <div class="roles-overview-grid">
+        <article class="m3-card surface-container role-card">
+          <span class="m3-tag">57px · 45px · 36px</span>
+          <h3>Display</h3>
+          <p>Maior texto da tela. Reservado para hero statements curtos, números de destaque e momentos editoriais de alto impacto.</p>
+          <span class="role-usage">No portfólio: H1 do Hero e títulos de capa</span>
+        </article>
+
+        <article class="m3-card surface-container role-card">
+          <span class="m3-tag">32px · 28px · 24px</span>
+          <h3>Headline</h3>
+          <p>Textos de alta ênfase e títulos curtos que marcam seções primárias e dividem blocos de conteúdo.</p>
+          <span class="role-usage">No portfólio: H2 das seções principais</span>
+        </article>
+
+        <article class="m3-card surface-container role-card">
+          <span class="m3-tag">22px · 16px · 14px</span>
+          <h3>Title</h3>
+          <p>Média ênfase para cabeçalhos de cards, listas, barras superiores e sub-blocos de informação.</p>
+          <span class="role-usage">No portfólio: Logo, H3 de cards e botões médios</span>
+        </article>
+
+        <article class="m3-card surface-container role-card">
+          <span class="m3-tag">16px · 14px · 12px</span>
+          <h3>Body</h3>
+          <p>Leitura contínua e parágrafos. Possui line-height amplo e tracking levemente positivo para reduzir fadiga ocular.</p>
+          <span class="role-usage">No portfólio: Descrições, sobre mim e rodapé</span>
+        </article>
+
+        <article class="m3-card surface-container role-card">
+          <span class="m3-tag">14px · 12px · 11px</span>
+          <h3>Label</h3>
+          <p>Texto utilitário dentro de componentes: botões, chips, abas, tags, badges e metadados.</p>
+          <span class="role-usage">No portfólio: Botões, eyebrows, chips e tags</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. FONTS & VARIABLE AXES -->
+    <section id="eixos-variaveis" class="study-section container">
+      <div class="section-heading">
+        <span class="section-eyebrow">02 · Fonts &amp; Variable Axes</span>
+        <h2 class="typescale-headline">Laboratório: Google Sans Flex</h2>
+        <p class="section-intro">
+          O portfólio unifica <code>--md-ref-typeface-brand</code> e <code>--md-ref-typeface-plain</code> em <strong>Google Sans Flex</strong> com suporte aos eixos web <code>wght</code> (1–1000) e <code>opsz</code> (6–144), além de <code>"zero" 1</code> para zero cortado em códigos e métricas.
+        </p>
+      </div>
+
+      <div class="m3-card surface-container axes-lab">
+        <div class="axes-controls">
+          <div class="lab-presets">
+            <span class="control-label">Presets rápidos do portfólio</span>
+            <div class="m3-connected-group" role="group" aria-label="Presets tipográficos">
+              <button type="button" class="m3-connected-btn ativo" data-preset="display" aria-pressed="true">Display Hero</button>
+              <button type="button" class="m3-connected-btn" data-preset="headline" aria-pressed="false">Headline</button>
+              <button type="button" class="m3-connected-btn" data-preset="body" aria-pressed="false">Body Large</button>
+              <button type="button" class="m3-connected-btn" data-preset="label" aria-pressed="false">Label Small</button>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <label class="slider-field">
+              <span class="slider-head">
+                <strong>Weight (<code>wght</code>)</strong>
+                <output id="val-wght">700</output>
+              </span>
+              <input type="range" id="ctrl-wght" min="100" max="900" step="10" value="700" />
+            </label>
+
+            <label class="slider-field">
+              <span class="slider-head">
+                <strong>Optical Size (<code>opsz</code>)</strong>
+                <output id="val-opsz">72</output>
+              </span>
+              <input type="range" id="ctrl-opsz" min="6" max="144" step="1" value="72" />
+            </label>
+
+            <label class="slider-field">
+              <span class="slider-head">
+                <strong>Font Size (<code>px</code>)</strong>
+                <output id="val-size">57px</output>
+              </span>
+              <input type="range" id="ctrl-size" min="11" max="72" step="1" value="57" />
+            </label>
+
+            <label class="slider-field">
+              <span class="slider-head">
+                <strong>Line Height</strong>
+                <output id="val-lh">1.12</output>
+              </span>
+              <input type="range" id="ctrl-lh" min="1.0" max="1.8" step="0.02" value="1.12" />
+            </label>
+
+            <label class="slider-field">
+              <span class="slider-head">
+                <strong>Tracking (<code>letter-spacing</code>)</strong>
+                <output id="val-track">-0.25px</output>
+              </span>
+              <input type="range" id="ctrl-track" min="-2.0" max="2.0" step="0.05" value="-0.25" />
+            </label>
+
+            <label class="toggle-field">
+              <input type="checkbox" id="ctrl-slashed-zero" checked />
+              <span>Ativar <code>"zero" 1</code> (slashed-zero)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="axes-stage">
+          <div class="stage-topbar">
+            <span class="m3-tag">Espécime interativo (edite o texto abaixo)</span>
+            <button type="button" class="btn tonal small" id="copy-lab-css">
+              <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+              <span>Copiar CSS</span>
+            </button>
+          </div>
+
+          <div
+            id="lab-specimen"
+            class="lab-specimen"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Texto editável de teste tipográfico"
+          >Interfaces pensadas com clareza · 0123456789</div>
+
+          <pre class="lab-code"><code id="lab-css-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TYPE SCALE TOKENS (15 BASELINE + 15 EMPHASIZED) -->
+    <section id="escala-tokens" class="study-section container">
+      <div class="section-heading-row">
+        <div class="section-heading">
+          <span class="section-eyebrow">03 · Type Scale Tokens</span>
+          <h2 class="typescale-headline">Escala Completa: Baseline vs. Emphasized</h2>
+          <p class="section-intro">
+            Todos os 30 estilos do Material 3 Expressive renderizados com os tokens reais de <code>assets/css/typography.css</code>. Clique em qualquer linha para copiar os tokens CSS.
+          </p>
+        </div>
+
+        <div class="m3-connected-group" role="group" aria-label="Modo de visualização da escala">
+          <button type="button" class="m3-connected-btn scale-mode-btn ativo" data-scale-mode="compare" aria-pressed="true">Comparar</button>
+          <button type="button" class="m3-connected-btn scale-mode-btn" data-scale-mode="baseline" aria-pressed="false">Baseline (15)</button>
+          <button type="button" class="m3-connected-btn scale-mode-btn" data-scale-mode="emphasized" aria-pressed="false">Emphasized (15)</button>
+        </div>
+      </div>
+
+      <div class="scale-table" id="scale-table"></div>
+    </section>
+
+    <!-- 4. APPLYING TYPE -->
+    <section id="aplicacao" class="study-section container">
+      <div class="section-heading">
+        <span class="section-eyebrow">04 · Applying Type</span>
+        <h2 class="typescale-headline">Regras Aplicadas no Portfólio</h2>
+        <p class="section-intro">
+          Como os conceitos de hierarquia, medida de leitura, tracking e contraste do Material 3 guiam as decisões reais da página inicial.
+        </p>
+      </div>
+
+      <div class="applying-grid">
+        <article class="m3-card surface-container applying-card">
+          <div class="applying-head">
+            <span class="process-icon tone-primary">
+              <span class="material-symbols-rounded fill" aria-hidden="true">contrast</span>
+            </span>
+            <h3>Pareamento Baseline + Emphasized</h3>
+          </div>
+          <p>
+            No portfólio, elementos estruturais (títulos de seção, cabeçalhos de cards, <em>eyebrows</em> e ações principais) usam variantes <strong>Emphasized</strong> ou peso <code>700</code>, enquanto descrições e metadados secundários permanecem em <strong>Baseline</strong> (<code>400</code>/<code>500</code>) com cor <code>on-surface-variant</code>.
+          </p>
+          <div class="applying-demo">
+            <span class="typescale-label-medium-emphasized demo-eyebrow">ESTUDO DE CASO · 2026</span>
+            <strong class="typescale-title-large-emphasized">Biblioteca de Componentes M3</strong>
+            <span class="typescale-body-medium demo-muted">Tokens de cor, escala tipográfica e estados acessíveis.</span>
+          </div>
+        </article>
+
+        <article class="m3-card surface-container applying-card">
+          <div class="applying-head">
+            <span class="process-icon tone-secondary">
+              <span class="material-symbols-rounded fill" aria-hidden="true">straighten</span>
+            </span>
+            <h3>Medida de Leitura (55ch–60ch)</h3>
+          </div>
+          <p>
+            Linhas muito longas quebram o rastreamento ocular. Aplicamos <code>max-width: 56ch</code> no subtítulo do Hero e <code>60ch</code> nas introduções de seção, mantendo de 50 a 70 caracteres por linha em desktop.
+          </p>
+          <div class="applying-demo measure-demo">
+            <div class="measure-ruler"><span>0ch</span><span>56ch (ideal)</span></div>
+            <p class="typescale-body-medium">Texto limitado a 56 caracteres médios mantém o olho focado no retorno de linha sem cansaço.</p>
+          </div>
+        </article>
+
+        <article class="m3-card surface-container applying-card">
+          <div class="applying-head">
+            <span class="process-icon tone-tertiary">
+              <span class="material-symbols-rounded fill" aria-hidden="true">space_bar</span>
+            </span>
+            <h3>Tracking Inverso ao Tamanho</h3>
+          </div>
+          <p>
+            Em tamanhos grandes (<code>Display Large</code>, <code>57px</code>), o tracking negativo (<code>-0.25px</code>) evita espaços vazios excessivos. Em rótulos pequenos (<code>Label Small</code>, <code>11px</code>), o tracking positivo (<code>+0.5px</code>) abre a respiração entre glifos.
+          </p>
+          <div class="applying-demo tracking-demo">
+            <span class="typescale-headline-medium-emphasized">Aa Bb · -0.02em</span>
+            <span class="typescale-label-small-emphasized">AA BB · +0.5px TRACKING</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL TREATMENTS -->
+    <section id="editorial" class="study-section container">
+      <div class="section-heading">
+        <span class="section-eyebrow">05 · Editorial Treatments</span>
+        <h2 class="typescale-headline">Tratamentos Editoriais &amp; M3 Expressive</h2>
+        <p class="section-intro">
+          Momentos editoriais saem da grade utilitária padrão para criar personalidade, ritmo dramático e foco emocional usando contraste extremo de escala e peso.
+        </p>
+      </div>
+
+      <div class="editorial-showcase">
+        <article class="m3-card surface-high editorial-hero-moment">
+          <span class="typescale-label-large-emphasized editorial-kicker">HERO EDITORIAL · CONTRASTE DE ESCALA</span>
+          <p class="editorial-statement">
+            Menos ruído visual.<br />
+            <span>Mais intenção tipográfica.</span>
+          </p>
+          <p class="typescale-body-large editorial-caption">
+            Combina <code>Display Large</code> com peso expressivo (<code>700</code>), tracking comprimido (<code>-0.03em</code>) e <code>opsz 72</code> para ancorar o olhar antes do parágrafo de leitura.
+          </p>
+        </article>
+
+        <article class="m3-card surface-container editorial-metric-moment">
+          <span class="typescale-label-medium-emphasized editorial-kicker">MÉTRICA DE IMPACTO · OPSZ 144</span>
+          <div class="editorial-big-num">-42%</div>
+          <strong class="typescale-title-medium-emphasized">tempo médio na jornada de checkout</strong>
+          <p class="typescale-body-medium editorial-caption">
+            Numerais com <code>opsz 144</code> e <code>slashed-zero</code> ganham presença gráfica em resumos de estudo de caso.
+          </p>
+        </article>
+
+        <article class="m3-card surface-container editorial-quote-moment">
+          <span class="typescale-label-medium-emphasized editorial-kicker">PULL-QUOTE · RITMO DE LEITURA</span>
+          <blockquote class="typescale-headline-small-emphasized">
+            “Tipografia bem tokenizada não é decoração: é arquitetura da informação visível antes mesmo da cor.”
+          </blockquote>
+          <span class="typescale-label-large editorial-author">— Estudo M3 Expressive · Samucka</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="study-year"></span> Samucka · Estudo de Tipografia Material Design 3.</p>
+      <p class="footer-sub">
+        <a href="../" class="footer-link">Voltar ao Portfólio</a> ·
+        <a href="../tema/" class="footer-link">Editor de Tema HCT</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="snackbar snackbar--fixo" id="study-snackbar" role="status" aria-live="polite" hidden>
+    <span class="snackbar-texto" id="study-snackbar-text"></span>
+    <button type="button" class="btn icon small standard snackbar-fechar" id="study-snackbar-close" aria-label="Fechar aviso">
+      <span class="material-symbols-rounded" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script src="tipografia.js"></script>
+</body>
+</html>

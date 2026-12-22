@@ -1,0 +1,331 @@
+/* Material Design 3 — Typography Tokens (15 Baseline + 15 Emphasized) & Scale Classes */
+:root {
+  /* === M3 TYPOGRAPHY REFERENCE TOKENS === */
+  --md-ref-typeface-brand: "Google Sans Flex", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-ref-typeface-plain: "Google Sans Flex", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-ref-typeface-weight-regular: 400;
+  --md-ref-typeface-weight-medium: 500;
+  --md-ref-typeface-weight-semibold: 600;
+  --md-ref-typeface-weight-bold: 700;
+
+  /* === M3 TYPE SCALE TOKENS: BASELINE (15) === */
+  /* Display */
+  --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-large-size: 3.5625rem;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-large-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-display-large-tracking: -0.25px;
+  --md-sys-typescale-display-large-opsz: 57;
+
+  --md-sys-typescale-display-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium-size: 2.8125rem;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-medium-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-display-medium-tracking: 0px;
+  --md-sys-typescale-display-medium-opsz: 45;
+
+  --md-sys-typescale-display-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small-size: 2.25rem;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-display-small-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-display-small-tracking: 0px;
+  --md-sys-typescale-display-small-opsz: 36;
+
+  /* Headline */
+  --md-sys-typescale-headline-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-large-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-headline-large-tracking: 0px;
+  --md-sys-typescale-headline-large-opsz: 32;
+
+  --md-sys-typescale-headline-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium-size: 1.75rem;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-medium-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-headline-medium-tracking: 0px;
+  --md-sys-typescale-headline-medium-opsz: 28;
+
+  --md-sys-typescale-headline-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small-size: 1.5rem;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-headline-small-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-headline-small-tracking: 0px;
+  --md-sys-typescale-headline-small-opsz: 24;
+
+  /* Title */
+  --md-sys-typescale-title-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-large-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-title-large-tracking: 0px;
+  --md-sys-typescale-title-large-opsz: 22;
+
+  --md-sys-typescale-title-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-medium-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-title-medium-tracking: 0.15px;
+  --md-sys-typescale-title-medium-opsz: 16;
+
+  --md-sys-typescale-title-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small-size: 0.875rem;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+  --md-sys-typescale-title-small-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-title-small-tracking: 0.1px;
+  --md-sys-typescale-title-small-opsz: 14;
+
+  /* Body */
+  --md-sys-typescale-body-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-large-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-body-large-tracking: 0.5px;
+  --md-sys-typescale-body-large-opsz: 16;
+
+  --md-sys-typescale-body-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-medium-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-body-medium-tracking: 0.25px;
+  --md-sys-typescale-body-medium-opsz: 14;
+
+  --md-sys-typescale-body-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small-size: 0.75rem;
+  --md-sys-typescale-body-small-line-height: 1rem;
+  --md-sys-typescale-body-small-weight: var(--md-ref-typeface-weight-regular);
+  --md-sys-typescale-body-small-tracking: 0.4px;
+  --md-sys-typescale-body-small-opsz: 12;
+
+  /* Label */
+  --md-sys-typescale-label-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-large-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-label-large-tracking: 0.1px;
+  --md-sys-typescale-label-large-opsz: 14;
+
+  --md-sys-typescale-label-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-medium-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-label-medium-tracking: 0.5px;
+  --md-sys-typescale-label-medium-opsz: 12;
+
+  --md-sys-typescale-label-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small-size: 0.6875rem;
+  --md-sys-typescale-label-small-line-height: 1rem;
+  --md-sys-typescale-label-small-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-label-small-tracking: 0.5px;
+  --md-sys-typescale-label-small-opsz: 11;
+
+  /* === M3 TYPE SCALE TOKENS: EMPHASIZED (15 · M3 Expressive) === */
+  /* Display Emphasized */
+  --md-sys-typescale-display-large-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-large-emphasized-size: var(--md-sys-typescale-display-large-size);
+  --md-sys-typescale-display-large-emphasized-line-height: var(--md-sys-typescale-display-large-line-height);
+  --md-sys-typescale-display-large-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-display-large-emphasized-tracking: var(--md-sys-typescale-display-large-tracking);
+  --md-sys-typescale-display-large-emphasized-opsz: 57;
+
+  --md-sys-typescale-display-medium-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium-emphasized-size: var(--md-sys-typescale-display-medium-size);
+  --md-sys-typescale-display-medium-emphasized-line-height: var(--md-sys-typescale-display-medium-line-height);
+  --md-sys-typescale-display-medium-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-display-medium-emphasized-tracking: var(--md-sys-typescale-display-medium-tracking);
+  --md-sys-typescale-display-medium-emphasized-opsz: 45;
+
+  --md-sys-typescale-display-small-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small-emphasized-size: var(--md-sys-typescale-display-small-size);
+  --md-sys-typescale-display-small-emphasized-line-height: var(--md-sys-typescale-display-small-line-height);
+  --md-sys-typescale-display-small-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-display-small-emphasized-tracking: var(--md-sys-typescale-display-small-tracking);
+  --md-sys-typescale-display-small-emphasized-opsz: 36;
+
+  /* Headline Emphasized */
+  --md-sys-typescale-headline-large-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-emphasized-size: var(--md-sys-typescale-headline-large-size);
+  --md-sys-typescale-headline-large-emphasized-line-height: var(--md-sys-typescale-headline-large-line-height);
+  --md-sys-typescale-headline-large-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-headline-large-emphasized-tracking: var(--md-sys-typescale-headline-large-tracking);
+  --md-sys-typescale-headline-large-emphasized-opsz: 32;
+
+  --md-sys-typescale-headline-medium-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium-emphasized-size: var(--md-sys-typescale-headline-medium-size);
+  --md-sys-typescale-headline-medium-emphasized-line-height: var(--md-sys-typescale-headline-medium-line-height);
+  --md-sys-typescale-headline-medium-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-headline-medium-emphasized-tracking: var(--md-sys-typescale-headline-medium-tracking);
+  --md-sys-typescale-headline-medium-emphasized-opsz: 28;
+
+  --md-sys-typescale-headline-small-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small-emphasized-size: var(--md-sys-typescale-headline-small-size);
+  --md-sys-typescale-headline-small-emphasized-line-height: var(--md-sys-typescale-headline-small-line-height);
+  --md-sys-typescale-headline-small-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-headline-small-emphasized-tracking: var(--md-sys-typescale-headline-small-tracking);
+  --md-sys-typescale-headline-small-emphasized-opsz: 24;
+
+  /* Title Emphasized */
+  --md-sys-typescale-title-large-emphasized-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large-emphasized-size: var(--md-sys-typescale-title-large-size);
+  --md-sys-typescale-title-large-emphasized-line-height: var(--md-sys-typescale-title-large-line-height);
+  --md-sys-typescale-title-large-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-title-large-emphasized-tracking: var(--md-sys-typescale-title-large-tracking);
+  --md-sys-typescale-title-large-emphasized-opsz: 22;
+
+  --md-sys-typescale-title-medium-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium-emphasized-size: var(--md-sys-typescale-title-medium-size);
+  --md-sys-typescale-title-medium-emphasized-line-height: var(--md-sys-typescale-title-medium-line-height);
+  --md-sys-typescale-title-medium-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-title-medium-emphasized-tracking: var(--md-sys-typescale-title-medium-tracking);
+  --md-sys-typescale-title-medium-emphasized-opsz: 16;
+
+  --md-sys-typescale-title-small-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small-emphasized-size: var(--md-sys-typescale-title-small-size);
+  --md-sys-typescale-title-small-emphasized-line-height: var(--md-sys-typescale-title-small-line-height);
+  --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-title-small-emphasized-tracking: var(--md-sys-typescale-title-small-tracking);
+  --md-sys-typescale-title-small-emphasized-opsz: 14;
+
+  /* Body Emphasized */
+  --md-sys-typescale-body-large-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large-emphasized-size: var(--md-sys-typescale-body-large-size);
+  --md-sys-typescale-body-large-emphasized-line-height: var(--md-sys-typescale-body-large-line-height);
+  --md-sys-typescale-body-large-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-body-large-emphasized-tracking: var(--md-sys-typescale-body-large-tracking);
+  --md-sys-typescale-body-large-emphasized-opsz: 16;
+
+  --md-sys-typescale-body-medium-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium-emphasized-size: var(--md-sys-typescale-body-medium-size);
+  --md-sys-typescale-body-medium-emphasized-line-height: var(--md-sys-typescale-body-medium-line-height);
+  --md-sys-typescale-body-medium-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-body-medium-emphasized-tracking: var(--md-sys-typescale-body-medium-tracking);
+  --md-sys-typescale-body-medium-emphasized-opsz: 14;
+
+  --md-sys-typescale-body-small-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small-emphasized-size: var(--md-sys-typescale-body-small-size);
+  --md-sys-typescale-body-small-emphasized-line-height: var(--md-sys-typescale-body-small-line-height);
+  --md-sys-typescale-body-small-emphasized-weight: var(--md-ref-typeface-weight-medium);
+  --md-sys-typescale-body-small-emphasized-tracking: var(--md-sys-typescale-body-small-tracking);
+  --md-sys-typescale-body-small-emphasized-opsz: 12;
+
+  /* Label Emphasized */
+  --md-sys-typescale-label-large-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large-emphasized-size: var(--md-sys-typescale-label-large-size);
+  --md-sys-typescale-label-large-emphasized-line-height: var(--md-sys-typescale-label-large-line-height);
+  --md-sys-typescale-label-large-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-large-emphasized-tracking: var(--md-sys-typescale-label-large-tracking);
+  --md-sys-typescale-label-large-emphasized-opsz: 14;
+
+  --md-sys-typescale-label-medium-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium-emphasized-size: var(--md-sys-typescale-label-medium-size);
+  --md-sys-typescale-label-medium-emphasized-line-height: var(--md-sys-typescale-label-medium-line-height);
+  --md-sys-typescale-label-medium-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-medium-emphasized-tracking: var(--md-sys-typescale-label-medium-tracking);
+  --md-sys-typescale-label-medium-emphasized-opsz: 12;
+
+  --md-sys-typescale-label-small-emphasized-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small-emphasized-size: var(--md-sys-typescale-label-small-size);
+  --md-sys-typescale-label-small-emphasized-line-height: var(--md-sys-typescale-label-small-line-height);
+  --md-sys-typescale-label-small-emphasized-weight: var(--md-ref-typeface-weight-bold);
+  --md-sys-typescale-label-small-emphasized-tracking: var(--md-sys-typescale-label-small-tracking);
+  --md-sys-typescale-label-small-emphasized-opsz: 11;
+}
+
+.typescale-display-large,
+.typescale-display-medium,
+.typescale-display-small,
+.typescale-headline-large,
+.typescale-headline-medium,
+.typescale-headline-small,
+.typescale-title-large,
+.typescale-title-medium,
+.typescale-title-small,
+.typescale-body-large,
+.typescale-body-medium,
+.typescale-body-small,
+.typescale-label-large,
+.typescale-label-medium,
+.typescale-label-small,
+.typescale-display-large-emphasized,
+.typescale-display-medium-emphasized,
+.typescale-display-small-emphasized,
+.typescale-headline-large-emphasized,
+.typescale-headline-medium-emphasized,
+.typescale-headline-small-emphasized,
+.typescale-title-large-emphasized,
+.typescale-title-medium-emphasized,
+.typescale-title-small-emphasized,
+.typescale-body-large-emphasized,
+.typescale-body-medium-emphasized,
+.typescale-body-small-emphasized,
+.typescale-label-large-emphasized,
+.typescale-label-medium-emphasized,
+.typescale-label-small-emphasized {
+  font-family: var(--ts-font);
+  font-size: var(--ts-size);
+  line-height: var(--ts-line-height);
+  font-weight: var(--ts-weight);
+  letter-spacing: var(--ts-tracking);
+  font-variation-settings: "opsz" var(--ts-opsz);
+}
+
+/* Baseline Classes */
+.typescale-display-large { --ts-font: var(--md-sys-typescale-display-large-font); --ts-size: var(--md-sys-typescale-display-large-size); --ts-line-height: var(--md-sys-typescale-display-large-line-height); --ts-weight: var(--md-sys-typescale-display-large-weight); --ts-tracking: var(--md-sys-typescale-display-large-tracking); --ts-opsz: var(--md-sys-typescale-display-large-opsz); }
+.typescale-display-medium { --ts-font: var(--md-sys-typescale-display-medium-font); --ts-size: var(--md-sys-typescale-display-medium-size); --ts-line-height: var(--md-sys-typescale-display-medium-line-height); --ts-weight: var(--md-sys-typescale-display-medium-weight); --ts-tracking: var(--md-sys-typescale-display-medium-tracking); --ts-opsz: var(--md-sys-typescale-display-medium-opsz); }
+.typescale-display-small { --ts-font: var(--md-sys-typescale-display-small-font); --ts-size: var(--md-sys-typescale-display-small-size); --ts-line-height: var(--md-sys-typescale-display-small-line-height); --ts-weight: var(--md-sys-typescale-display-small-weight); --ts-tracking: var(--md-sys-typescale-display-small-tracking); --ts-opsz: var(--md-sys-typescale-display-small-opsz); }
+
+.typescale-headline-large { --ts-font: var(--md-sys-typescale-headline-large-font); --ts-size: var(--md-sys-typescale-headline-large-size); --ts-line-height: var(--md-sys-typescale-headline-large-line-height); --ts-weight: var(--md-sys-typescale-headline-large-weight); --ts-tracking: var(--md-sys-typescale-headline-large-tracking); --ts-opsz: var(--md-sys-typescale-headline-large-opsz); }
+.typescale-headline-medium { --ts-font: var(--md-sys-typescale-headline-medium-font); --ts-size: var(--md-sys-typescale-headline-medium-size); --ts-line-height: var(--md-sys-typescale-headline-medium-line-height); --ts-weight: var(--md-sys-typescale-headline-medium-weight); --ts-tracking: var(--md-sys-typescale-headline-medium-tracking); --ts-opsz: var(--md-sys-typescale-headline-medium-opsz); }
+.typescale-headline-small { --ts-font: var(--md-sys-typescale-headline-small-font); --ts-size: var(--md-sys-typescale-headline-small-size); --ts-line-height: var(--md-sys-typescale-headline-small-line-height); --ts-weight: var(--md-sys-typescale-headline-small-weight); --ts-tracking: var(--md-sys-typescale-headline-small-tracking); --ts-opsz: var(--md-sys-typescale-headline-small-opsz); }
+
+.typescale-title-large { --ts-font: var(--md-sys-typescale-title-large-font); --ts-size: var(--md-sys-typescale-title-large-size); --ts-line-height: var(--md-sys-typescale-title-large-line-height); --ts-weight: var(--md-sys-typescale-title-large-weight); --ts-tracking: var(--md-sys-typescale-title-large-tracking); --ts-opsz: var(--md-sys-typescale-title-large-opsz); }
+.typescale-title-medium { --ts-font: var(--md-sys-typescale-title-medium-font); --ts-size: var(--md-sys-typescale-title-medium-size); --ts-line-height: var(--md-sys-typescale-title-medium-line-height); --ts-weight: var(--md-sys-typescale-title-medium-weight); --ts-tracking: var(--md-sys-typescale-title-medium-tracking); --ts-opsz: var(--md-sys-typescale-title-medium-opsz); }
+.typescale-title-small { --ts-font: var(--md-sys-typescale-title-small-font); --ts-size: var(--md-sys-typescale-title-small-size); --ts-line-height: var(--md-sys-typescale-title-small-line-height); --ts-weight: var(--md-sys-typescale-title-small-weight); --ts-tracking: var(--md-sys-typescale-title-small-tracking); --ts-opsz: var(--md-sys-typescale-title-small-opsz); }
+
+.typescale-body-large { --ts-font: var(--md-sys-typescale-body-large-font); --ts-size: var(--md-sys-typescale-body-large-size); --ts-line-height: var(--md-sys-typescale-body-large-line-height); --ts-weight: var(--md-sys-typescale-body-large-weight); --ts-tracking: var(--md-sys-typescale-body-large-tracking); --ts-opsz: var(--md-sys-typescale-body-large-opsz); }
+.typescale-body-medium { --ts-font: var(--md-sys-typescale-body-medium-font); --ts-size: var(--md-sys-typescale-body-medium-size); --ts-line-height: var(--md-sys-typescale-body-medium-line-height); --ts-weight: var(--md-sys-typescale-body-medium-weight); --ts-tracking: var(--md-sys-typescale-body-medium-tracking); --ts-opsz: var(--md-sys-typescale-body-medium-opsz); }
+.typescale-body-small { --ts-font: var(--md-sys-typescale-body-small-font); --ts-size: var(--md-sys-typescale-body-small-size); --ts-line-height: var(--md-sys-typescale-body-small-line-height); --ts-weight: var(--md-sys-typescale-body-small-weight); --ts-tracking: var(--md-sys-typescale-body-small-tracking); --ts-opsz: var(--md-sys-typescale-body-small-opsz); }
+
+.typescale-label-large { --ts-font: var(--md-sys-typescale-label-large-font); --ts-size: var(--md-sys-typescale-label-large-size); --ts-line-height: var(--md-sys-typescale-label-large-line-height); --ts-weight: var(--md-sys-typescale-label-large-weight); --ts-tracking: var(--md-sys-typescale-label-large-tracking); --ts-opsz: var(--md-sys-typescale-label-large-opsz); }
+.typescale-label-medium { --ts-font: var(--md-sys-typescale-label-medium-font); --ts-size: var(--md-sys-typescale-label-medium-size); --ts-line-height: var(--md-sys-typescale-label-medium-line-height); --ts-weight: var(--md-sys-typescale-label-medium-weight); --ts-tracking: var(--md-sys-typescale-label-medium-tracking); --ts-opsz: var(--md-sys-typescale-label-medium-opsz); }
+.typescale-label-small { --ts-font: var(--md-sys-typescale-label-small-font); --ts-size: var(--md-sys-typescale-label-small-size); --ts-line-height: var(--md-sys-typescale-label-small-line-height); --ts-weight: var(--md-sys-typescale-label-small-weight); --ts-tracking: var(--md-sys-typescale-label-small-tracking); --ts-opsz: var(--md-sys-typescale-label-small-opsz); }
+
+/* Emphasized Classes (M3 Expressive) */
+.typescale-display-large-emphasized { --ts-font: var(--md-sys-typescale-display-large-emphasized-font); --ts-size: var(--md-sys-typescale-display-large-emphasized-size); --ts-line-height: var(--md-sys-typescale-display-large-emphasized-line-height); --ts-weight: var(--md-sys-typescale-display-large-emphasized-weight); --ts-tracking: var(--md-sys-typescale-display-large-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-display-large-emphasized-opsz); }
+.typescale-display-medium-emphasized { --ts-font: var(--md-sys-typescale-display-medium-emphasized-font); --ts-size: var(--md-sys-typescale-display-medium-emphasized-size); --ts-line-height: var(--md-sys-typescale-display-medium-emphasized-line-height); --ts-weight: var(--md-sys-typescale-display-medium-emphasized-weight); --ts-tracking: var(--md-sys-typescale-display-medium-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-display-medium-emphasized-opsz); }
+.typescale-display-small-emphasized { --ts-font: var(--md-sys-typescale-display-small-emphasized-font); --ts-size: var(--md-sys-typescale-display-small-emphasized-size); --ts-line-height: var(--md-sys-typescale-display-small-emphasized-line-height); --ts-weight: var(--md-sys-typescale-display-small-emphasized-weight); --ts-tracking: var(--md-sys-typescale-display-small-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-display-small-emphasized-opsz); }
+
+.typescale-headline-large-emphasized { --ts-font: var(--md-sys-typescale-headline-large-emphasized-font); --ts-size: var(--md-sys-typescale-headline-large-emphasized-size); --ts-line-height: var(--md-sys-typescale-headline-large-emphasized-line-height); --ts-weight: var(--md-sys-typescale-headline-large-emphasized-weight); --ts-tracking: var(--md-sys-typescale-headline-large-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-headline-large-emphasized-opsz); }
+.typescale-headline-medium-emphasized { --ts-font: var(--md-sys-typescale-headline-medium-emphasized-font); --ts-size: var(--md-sys-typescale-headline-medium-emphasized-size); --ts-line-height: var(--md-sys-typescale-headline-medium-emphasized-line-height); --ts-weight: var(--md-sys-typescale-headline-medium-emphasized-weight); --ts-tracking: var(--md-sys-typescale-headline-medium-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-headline-medium-emphasized-opsz); }
+.typescale-headline-small-emphasized { --ts-font: var(--md-sys-typescale-headline-small-emphasized-font); --ts-size: var(--md-sys-typescale-headline-small-emphasized-size); --ts-line-height: var(--md-sys-typescale-headline-small-emphasized-line-height); --ts-weight: var(--md-sys-typescale-headline-small-emphasized-weight); --ts-tracking: var(--md-sys-typescale-headline-small-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-headline-small-emphasized-opsz); }
+
+.typescale-title-large-emphasized { --ts-font: var(--md-sys-typescale-title-large-emphasized-font); --ts-size: var(--md-sys-typescale-title-large-emphasized-size); --ts-line-height: var(--md-sys-typescale-title-large-emphasized-line-height); --ts-weight: var(--md-sys-typescale-title-large-emphasized-weight); --ts-tracking: var(--md-sys-typescale-title-large-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-title-large-emphasized-opsz); }
+.typescale-title-medium-emphasized { --ts-font: var(--md-sys-typescale-title-medium-emphasized-font); --ts-size: var(--md-sys-typescale-title-medium-emphasized-size); --ts-line-height: var(--md-sys-typescale-title-medium-emphasized-line-height); --ts-weight: var(--md-sys-typescale-title-medium-emphasized-weight); --ts-tracking: var(--md-sys-typescale-title-medium-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-title-medium-emphasized-opsz); }
+.typescale-title-small-emphasized { --ts-font: var(--md-sys-typescale-title-small-emphasized-font); --ts-size: var(--md-sys-typescale-title-small-emphasized-size); --ts-line-height: var(--md-sys-typescale-title-small-emphasized-line-height); --ts-weight: var(--md-sys-typescale-title-small-emphasized-weight); --ts-tracking: var(--md-sys-typescale-title-small-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-title-small-emphasized-opsz); }
+
+.typescale-body-large-emphasized { --ts-font: var(--md-sys-typescale-body-large-emphasized-font); --ts-size: var(--md-sys-typescale-body-large-emphasized-size); --ts-line-height: var(--md-sys-typescale-body-large-emphasized-line-height); --ts-weight: var(--md-sys-typescale-body-large-emphasized-weight); --ts-tracking: var(--md-sys-typescale-body-large-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-body-large-emphasized-opsz); }
+.typescale-body-medium-emphasized { --ts-font: var(--md-sys-typescale-body-medium-emphasized-font); --ts-size: var(--md-sys-typescale-body-medium-emphasized-size); --ts-line-height: var(--md-sys-typescale-body-medium-emphasized-line-height); --ts-weight: var(--md-sys-typescale-body-medium-emphasized-weight); --ts-tracking: var(--md-sys-typescale-body-medium-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-body-medium-emphasized-opsz); }
+.typescale-body-small-emphasized { --ts-font: var(--md-sys-typescale-body-small-emphasized-font); --ts-size: var(--md-sys-typescale-body-small-emphasized-size); --ts-line-height: var(--md-sys-typescale-body-small-emphasized-line-height); --ts-weight: var(--md-sys-typescale-body-small-emphasized-weight); --ts-tracking: var(--md-sys-typescale-body-small-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-body-small-emphasized-opsz); }
+
+.typescale-label-large-emphasized { --ts-font: var(--md-sys-typescale-label-large-emphasized-font); --ts-size: var(--md-sys-typescale-label-large-emphasized-size); --ts-line-height: var(--md-sys-typescale-label-large-emphasized-line-height); --ts-weight: var(--md-sys-typescale-label-large-emphasized-weight); --ts-tracking: var(--md-sys-typescale-label-large-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-label-large-emphasized-opsz); }
+.typescale-label-medium-emphasized { --ts-font: var(--md-sys-typescale-label-medium-emphasized-font); --ts-size: var(--md-sys-typescale-label-medium-emphasized-size); --ts-line-height: var(--md-sys-typescale-label-medium-emphasized-line-height); --ts-weight: var(--md-sys-typescale-label-medium-emphasized-weight); --ts-tracking: var(--md-sys-typescale-label-medium-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-label-medium-emphasized-opsz); }
+.typescale-label-small-emphasized { --ts-font: var(--md-sys-typescale-label-small-emphasized-font); --ts-size: var(--md-sys-typescale-label-small-emphasized-size); --ts-line-height: var(--md-sys-typescale-label-small-emphasized-line-height); --ts-weight: var(--md-sys-typescale-label-small-emphasized-weight); --ts-tracking: var(--md-sys-typescale-label-small-emphasized-tracking); --ts-opsz: var(--md-sys-typescale-label-small-emphasized-opsz); }
+
+/* Responsive Editorial & Portfolio Bindings */
+.typescale-display {
+  font-family: var(--md-sys-typescale-display-large-emphasized-font);
+  font-size: clamp(var(--md-sys-typescale-display-small-size), 4.6vw, var(--md-sys-typescale-display-large-size));
+  line-height: clamp(var(--md-sys-typescale-display-small-line-height), 5.1vw, var(--md-sys-typescale-display-large-line-height));
+  letter-spacing: -0.025em;
+  font-weight: var(--md-ref-typeface-weight-bold);
+  font-variation-settings: "opsz" 72;
+}
+
+.typescale-headline {
+  font-family: var(--md-sys-typescale-headline-large-emphasized-font);
+  font-size: clamp(var(--md-sys-typescale-headline-small-size), 3vw, var(--md-sys-typescale-headline-large-size));
+  line-height: clamp(var(--md-sys-typescale-headline-small-line-height), 3.6vw, var(--md-sys-typescale-headline-large-line-height));
+  letter-spacing: -0.02em;
+  font-weight: var(--md-ref-typeface-weight-bold);
+  font-variation-settings: "opsz" var(--md-sys-typescale-headline-large-opsz);
+}
