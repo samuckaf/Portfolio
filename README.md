@@ -1,14 +1,14 @@
-# Portfólio Pessoal
+# Portfólio · Samucka
 
-Site de portfólio simples, responsivo e com servidor local em **Node.js** (sem dependências externas).
+Portfólio pessoal de **UI Designer** em evolução para **UX/UI Design**, construído com **Material Design 3 Expressive** (paleta roxo aesthetic), tipografia **Google Sans Flex** e servidor local em **Node.js** sem dependências externas.
 
 ## Estrutura do projeto
 
 ```text
 .
 ├── assets/
-│   ├── styles.css   # Estilos e temas claro/escuro
-│   └── script.js    # Interatividade (tema, menu mobile, copiar e-mail)
+│   ├── styles.css   # Tokens Material Design 3, temas claro/escuro e layout
+│   └── script.js    # Tema, filtros de projetos, menu mobile e copiar e-mail
 ├── index.html       # Página inicial do portfólio
 ├── server.js        # Servidor HTTP local em Node.js
 ├── package.json
@@ -29,17 +29,10 @@ Ou usando npm:
 npm start
 ```
 
-Para reiniciar automaticamente ao editar `server.js`:
-
-```bash
-npm run dev
-```
-
 Depois, abra no navegador: `http://localhost:3000`.
-
-> Você também pode definir outra porta via variável de ambiente, por exemplo: `PORT=8080 node server.js`.
 
 ## Como personalizar
 
-1. Edite `index.html` com seu nome, descrição, projetos, habilidades e links de contato.
-2. Ajuste cores e fontes em `assets/styles.css` (variáveis CSS em `:root` e `[data-theme="dark"]`).
+1. Atualize os links reais do **Figma**, **LinkedIn**, **Instagram** e e-mail em `index.html`.
+2. Substitua os cards modelo em `#projetos` pelos seus estudos de caso e imagens/mockups.
+3. Ajuste os tokens `--md-sys-color-*` em `assets/styles.css` se quiser refinar os tons de roxo.
