@@ -29,6 +29,7 @@ function applyTheme(dark) {
   }
 
   themeButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(dark));
     const icon = btn.querySelector('.material-symbols-rounded');
     const label = btn.querySelector('.theme-label');
     if (icon) {
@@ -83,25 +84,28 @@ scrollTopFab?.addEventListener('click', () => {
 });
 
 /* Menu mobile */
-menuToggle?.addEventListener('click', () => {
-  const isOpen = navLinks?.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
-  menuToggle.classList.toggle('ativo', Boolean(isOpen));
-  const icon = menuToggle.querySelector('.material-symbols-rounded');
+function setMobileMenuState(isOpen) {
+  menuToggle?.setAttribute('aria-expanded', String(isOpen));
+  menuToggle?.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+  if (menuToggle) {
+    menuToggle.dataset.tooltip = isOpen ? 'Fechar menu' : 'Abrir menu';
+  }
+  menuToggle?.classList.toggle('ativo', isOpen);
+  const icon = menuToggle?.querySelector('.material-symbols-rounded');
   if (icon) {
     icon.textContent = isOpen ? 'close' : 'menu';
   }
+}
+
+menuToggle?.addEventListener('click', () => {
+  const isOpen = Boolean(navLinks?.classList.toggle('open'));
+  setMobileMenuState(isOpen);
 });
 
 navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    menuToggle?.classList.remove('ativo');
-    const icon = menuToggle?.querySelector('.material-symbols-rounded');
-    if (icon) {
-      icon.textContent = 'menu';
-    }
+    setMobileMenuState(false);
   });
 });
 
@@ -176,6 +180,7 @@ function iniciarTooltip() {
   document.body.appendChild(tooltipGlobal);
 
   let elementoAtual = null;
+  let elementoSuprimido = null;
   let timerAutoOcultar = null;
 
   function esconderTooltip() {
@@ -189,6 +194,14 @@ function iniciarTooltip() {
         /* ignora se ja fechado */
       }
     }
+  }
+
+  function suprimirTooltipNoClique(event) {
+    const alvo = event.target.closest?.('[data-tooltip]');
+    if (alvo) {
+      elementoSuprimido = alvo;
+    }
+    esconderTooltip();
   }
 
   function posicionarTooltip(el) {
@@ -213,7 +226,7 @@ function iniciarTooltip() {
 
   function mostrarTooltip(el, porToque) {
     const texto = el?.dataset?.tooltip;
-    if (!texto) {
+    if (!texto || el === elementoSuprimido || el.getAttribute('aria-expanded') === 'true') {
       esconderTooltip();
       return;
     }
@@ -237,6 +250,9 @@ function iniciarTooltip() {
     }
   }
 
+  document.addEventListener('pointerdown', suprimirTooltipNoClique, { capture: true });
+  document.addEventListener('click', suprimirTooltipNoClique, { capture: true });
+
   document.addEventListener('pointerover', (event) => {
     const alvo = event.target.closest?.('[data-tooltip]');
     if (!alvo || !alvo.dataset.tooltip) return;
@@ -246,9 +262,14 @@ function iniciarTooltip() {
   document.addEventListener('pointerout', (event) => {
     if (event.pointerType !== 'mouse') return;
     const alvo = event.target.closest?.('[data-tooltip]');
-    if (!alvo || alvo !== elementoAtual) return;
+    if (!alvo) return;
     if (event.relatedTarget && alvo.contains(event.relatedTarget)) return;
-    esconderTooltip();
+    if (alvo === elementoSuprimido) {
+      elementoSuprimido = null;
+    }
+    if (alvo === elementoAtual) {
+      esconderTooltip();
+    }
   });
 
   window.addEventListener('scroll', esconderTooltip, { capture: true, passive: true });
