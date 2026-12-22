@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Seu Nome</title>
+  <meta name="description" content="Portfólio pessoal com projetos, habilidades e formas de contato." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a href="#inicio" class="logo">&lt;SeuNome /&gt;</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+            Tema
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Olá, eu sou</p>
+        <h1>Seu Nome</h1>
+        <p class="subtitle">
+          Desenvolvedor(a) focado(a) em criar aplicações web simples, rápidas e bem estruturadas.
+        </p>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+          <a href="#contato" class="btn btn-secondary">Entrar em Contato</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container">
+        <h2>Sobre mim</h2>
+        <div class="about-grid">
+          <p class="about-text">
+            Substitua este texto por uma breve apresentação sobre você, sua jornada na tecnologia,
+            o que gosta de construir e quais problemas você busca resolver com código.
+          </p>
+          <div class="about-cards">
+            <div class="info-card">
+              <span class="info-label">Foco atual</span>
+              <strong>Desenvolvimento Web &amp; APIs</strong>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Localização</span>
+              <strong>Brasil · Remoto</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="section section-alt">
+      <div class="container">
+        <h2>Projetos</h2>
+        <p class="section-intro">Alguns projetos iniciais para demonstrar organização e stack técnica.</p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-header">
+              <h3>Projeto 01</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p>
+              Descrição curta do projeto: qual problema resolve, o que você desenvolveu e o resultado obtido.
+            </p>
+            <ul class="tags">
+              <li>HTML/CSS</li>
+              <li>JavaScript</li>
+              <li>Node.js</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+              <a href="#contato">Saiba mais</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3>Projeto 02</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p>
+              Aplicação ou ferramenta com foco em usabilidade e código limpo. Personalize com seu repositório real.
+            </p>
+            <ul class="tags">
+              <li>TypeScript</li>
+              <li>API REST</li>
+              <li>Git</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+              <a href="#contato">Saiba mais</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3>Projeto 03</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p>
+              Experimento técnico, automação ou interface responsiva desenvolvida para aprendizado e portfólio.
+            </p>
+            <ul class="tags">
+              <li>Node.js</li>
+              <li>CSS Grid</li>
+              <li>UI Responsiva</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+              <a href="#contato">Saiba mais</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="section">
+      <div class="container">
+        <h2>Habilidades</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <div class="skill-list">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Design Responsivo</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <div class="skill-list">
+              <span>Node.js</span>
+              <span>APIs REST</span>
+              <span>SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Ferramentas</h3>
+            <div class="skill-list">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>Terminal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section section-alt">
+      <div class="container contact-container">
+        <h2>Contato</h2>
+        <p class="section-intro">
+          Quer conversar sobre um projeto ou oportunidade? Envie um e-mail ou conecte-se pelas redes abaixo.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:seuemail@exemplo.com" class="btn btn-primary">Enviar E-mail</a>
+          <button type="button" class="btn btn-secondary" id="copy-email" data-email="seuemail@exemplo.com">
+            Copiar E-mail
+          </button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Seu Nome. Feito com HTML, CSS, JavaScript e Node.js.</p>
+    </div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
